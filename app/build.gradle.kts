@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "com.mrcreepertamil.creepstudio"
+    namespace = "com.mrcreepertamil.crepstudio"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.mrcreepertamil.creepstudio"
+        applicationId = "com.mrcreepertamil.crepstudio"
         minSdk = 26
         targetSdk = 35
         versionCode = 1
