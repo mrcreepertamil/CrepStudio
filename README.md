@@ -1,19 +1,19 @@
-# CreepStudio
+# CrepStudio
 
-A free Android music-production app inspired by the workflow of desktop and mobile digital audio workstations.
+A free Android music-production app built with Kotlin and Jetpack Compose.
 
 ## Current status
 
-**Early preview — 0.1.0**
+**Early preview — 0.2.0**
 
-The repository now contains the starter Android application built with Kotlin and Jetpack Compose. The first screen includes:
-
-- Dark CreepStudio interface
-- Pattern, Piano Roll, and Mixer navigation placeholders
+Current prototype features:
+- Dark CrepStudio interface
+- Pattern, Piano Roll, and Mixer views
 - Interactive 16-step kick sequencer
-- Basic project information (tempo, time signature, active pattern)
+- Interactive 8-note × 16-step Piano Roll grid
+- Local saving and automatic loading of sequencer and Piano Roll patterns
 
-The step sequencer is currently a UI prototype: it does not play audio or save patterns yet.
+The sequencer and Piano Roll are currently UI editors. Audio playback, instruments, and full project-file management are not implemented yet.
 
 ## Tech stack
 
@@ -25,17 +25,16 @@ The step sequencer is currently a UI prototype: it does not play audio or save p
 ## Build
 
 1. Open this repository in Android Studio.
-2. Allow Gradle to sync and download the Android dependencies.
+2. Allow Gradle to sync and download dependencies.
 3. Use JDK 17.
 4. Run the `:app` configuration on an Android device or emulator (Android 8.0 / API 26 or newer).
 
 ## Roadmap
 
-1. Build the pattern editor and editable drum lanes.
-2. Add project data models and local save/load.
-3. Implement reliable audio playback and timing.
-4. Add the Piano Roll.
-5. Add instruments, mixer channels, and effects.
-6. Add WAV export.
+1. Implement audio playback and accurate timing.
+2. Add playable instruments and piano input.
+3. Expand the Piano Roll with note lengths and editing tools.
+4. Build mixer channels and effects.
+5. Add complete project save/load and WAV export.
 
-CreepStudio is an independent project. It does not use FL Studio's proprietary code, branding, or assets.
+CrepStudio is an independent project and does not use FL Studio's proprietary code, branding, or assets.
