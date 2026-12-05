@@ -1,6 +1,7 @@
 package com.mrcreepertamil.creepstudio
 
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
@@ -22,6 +23,7 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -54,7 +56,20 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 private fun CreepStudioApp() {
-    val steps = remember { mutableStateListOf(*Array(16) { it in listOf(0, 4, 8, 12) }) }
+    val context = LocalContext.current
+    val preferences = remember {
+        context.getSharedPreferences("crepstudio_project", android.content.Context.MODE_PRIVATE)
+    }
+    val steps = remember {
+        mutableStateListOf<Boolean>().apply {
+            val saved = preferences.getString("kick_steps", null)
+            if (saved != null && saved.length == 16) {
+                saved.forEach { add(it == '1') }
+            } else {
+                addAll(List(16) { it in listOf(0, 4, 8, 12) })
+            }
+        }
+    }
 
     Surface(modifier = Modifier.fillMaxSize(), color = AppBackground) {
         Column(
@@ -71,9 +86,17 @@ private fun CreepStudioApp() {
                     Text("MOBILE MUSIC WORKSTATION", fontSize = 9.sp, letterSpacing = 2.sp, color = Muted)
                 }
                 Box(
-                    modifier = Modifier.background(Accent.copy(alpha = 0.18f), RoundedCornerShape(10.dp)).padding(horizontal = 12.dp, vertical = 8.dp)
+                    modifier = Modifier
+                        .background(Accent.copy(alpha = 0.18f), RoundedCornerShape(10.dp))
+                        .clickable {
+                            preferences.edit()
+                                .putString("kick_steps", steps.joinToString("") { if (it) "1" else "0" })
+                                .apply()
+                            Toast.makeText(context, "Project saved on this device", Toast.LENGTH_SHORT).show()
+                        }
+                        .padding(horizontal = 12.dp, vertical = 8.dp)
                 ) {
-                    Text("NEW PROJECT", color = Accent, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                    Text("SAVE", color = Accent, fontSize = 10.sp, fontWeight = FontWeight.Bold)
                 }
             }
 
