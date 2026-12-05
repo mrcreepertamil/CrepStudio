@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "CreepStudio"
+rootProject.name = "CrepStudio"
 include(":app")
